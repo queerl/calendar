@@ -5,57 +5,130 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adventi Kalendárium</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            background-color: #121018;
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+
         .calendar {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            grid-template-rows: repeat(4, 150px);
-            gap: 10px;
-            margin: 20px;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 14px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
         }
+
+        /* 3D tér a forgáshoz + fix tarot képarány */
         .card {
-            background-color: #f1e6fa;
-            border: 4px double #852acf;
+            aspect-ratio: 9 / 16;
+            width: 100%;
+            background-color: transparent;
+            cursor: pointer;
+            user-select: none;
+            perspective: 1000px;
+            border-radius: 10px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card.no-anim .card-inner {
+            transition: none;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            cursor: pointer;
-            font-size: 32px;
-            font-weight: bold;
-            color: #852acf;
             text-align: center;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Előlap: maga a tarot kártyakép */
+        .card-front {
+            background-color: #1d1829;
+            border: 4px double #852acf;
+            padding: 0;
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* Hátlap: kattintás után a szöveg */
+        .card-back {
+            background-color: #f1e6fa;
+            border: 4px double #852acf;
+            transform: rotateY(180deg);
             padding: 10px;
-            border-radius: 8px;
-            user-select: none;
-        }
-        .revealed {
-            background-color: #fff;
-            color: #333;
-            font-size: 20px;
+            color: #2b1440;
+            gap: 6px;
         }
 
-        @media (max-width: 768px) {
+        .card-day {
+            font-size: clamp(12px, 1.1vw, 15px);
+            font-weight: 700;
+            color: #852acf;
+            opacity: 0.85;
+        }
+
+        .card-title {
+            font-size: clamp(14px, 1.5vw, 22px);
+            font-weight: 800;
+            color: #2b1440;
+            line-height: 1.2;
+        }
+
+        .card-desc {
+            font-size: clamp(11px, 1vw, 14px);
+            color: #3d2a52;
+            line-height: 1.3;
+            overflow-y: auto;
+            max-height: 65%;
+        }
+
+        @media (max-width: 900px) {
             .calendar {
-                grid-template-columns: repeat(4, 1fr);
-                grid-template-rows: repeat(6, 120px);
-            }
-            .card {
-                font-size: 28px;
-            }
-            .revealed {
-                font-size: 18px;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 12px;
             }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
             .calendar {
-                grid-template-columns: repeat(2, 1fr);
-                grid-template-rows: repeat(12, 100px);
-            }
-            .card {
-                font-size: 24px;
-            }
-            .revealed {
-                font-size: 16px;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
             }
         }
     </style>
@@ -66,30 +139,30 @@
 
 <script>
     const contents = [
-        { short: "Kívánság", long: "10 percig minden kívánságodat teljesítem." },
-        { short: "Mosogatás", long: "Mindent elmosogatok nálad." },
-        { short: "Közös kádfürdő", long: "Romantikus közös kádbanfürdés, exkluzív körülmények között." },
-        { short: "Dip selection", long: "Ez a kupon egy ínyenc mártogatós étkezésre invitál. A felkészülés érdekében a felhasználás előtt egy nappal jelezd, hogy szeretnéd." },
-        { short: "Zenekari próba", long: "Összegyűjtjük a hangszereinket és közös próbát tartunk." },
-        { short: "Esti mese", long: "Felolvasom neked a kedvenc gyerekkori mesémet." },
-        { short: "Karaoke-est", long: "Csinálunk egy karaoke-estet otthon." },
-        { short: "10 puszi", long: "10 puszit válthatsz be - akárhova kérheted." },
-        { short: "Mini-novella", long: "Írunk közösen egy rövid novellát mondatonként felváltva és meglátjuk, hova vezet a sztori." },
-        { short: "Simogatás", long: "20 percig ott simogatlak, ahol mondod." },
-        { short: "Shake", long: "Egy nagyon finom shake-et kapsz." },
-        { short: "Filmezés", long: "Megnézünk egy általad választott filmet, ha szeretnéd, a projektoron." },
-        { short: "Ajándék", long: "Valahol eldugtam egy pici ajándékot neked." },
-        { short: "Idegenvezetés", long: "Tartok neked egy idegenvezetést, a részleteket a helyszínen tudod meg. Felhasználási szándékodat egy nappal korábban jelezd, kérlek :)" },
-        { short: "Feminista Spoti-tracklist", long: "Egy speciális feminista tracklistet kapsz a Spotify-on." },
-        { short: "Reggeli csókok", long: "Reggel csókokkal foglak ébresztgetni addig, amíg egészen fel nem ébredsz." },
-        { short: "Esti séta", long: "Egy csodás esti sétára van lehetőséged, öltözz fel jól, és a felkészülés érdekében egy nappal a felhasználás előtt szólj." },
-        { short: "Origami", long: "Hajtogatok neked valamit." },
-        { short: "Kirándulás", long: "Ma oda megyünk kirándulni, ahova mondod." },
-        { short: "Desszert", long: "Kapsz egy különleges desszertet. Kérlek, egy nappal jelezd előre felhasználási szándékodat." },
-        { short: "Gyurmaszobor", long: "Közösen készítünk gyurmából egy szobrot vagy bármit, amihez kedved van." },
-        { short: "Masszázs", long: "Egy 20 perces váll- és hátmasszázst kapsz." },
-        { short: "Last minute színház", long: "A Ma este Színház! oldalán választunk egy darabot aznap és el is megyünk." },
-        { short: "Gyertyafényes vacsi", long: "Gyertyafényes vacsora, amit én főzök neked. A felkészülés érdekében a felhasználás előtt egy nappal jelezd, hogy szeretnéd." }
+        { short: "Kívánság", long: "10 percig minden kívánságodat teljesítem.", img: "images/tarot_01.png" },
+        { short: "Mosogatás", long: "Mindent elmosogatok nálad.", img: "images/tarot_02.png" },
+        { short: "Közös kádfürdő", long: "Romantikus közös kádbanfürdés, exkluzív körülmények között.", img: "images/tarot_03.png" },
+        { short: "Dip selection", long: "Ez a kupon egy ínyenc mártogatós étkezésre invitál. A felkészülés érdekében a felhasználás előtt egy nappal jelezd, hogy szeretnéd.", img: "images/tarot_04.png" },
+        { short: "Zenekari próba", long: "Összegyűjtjük a hangszereinket és közös próbát tartunk.", img: "images/tarot_05.png" },
+        { short: "Esti mese", long: "Felolvasom neked a kedvenc gyerekkori mesémet.", img: "images/tarot_06.png" },
+        { short: "Karaoke-est", long: "Csinálunk egy karaoke-estet otthon.", img: "images/tarot_07.png" },
+        { short: "10 puszi", long: "10 puszit válthatsz be - akárhova kérheted.", img: "images/tarot_08.png" },
+        { short: "Mini-novella", long: "Írunk közösen egy rövid novellát mondatonként felváltva és meglátjuk, hova vezet a sztori.", img: "images/tarot_09.png" },
+        { short: "Simogatás", long: "20 percig ott simogatlak, ahol mondod.", img: "images/tarot_10.png" },
+        { short: "Shake", long: "Egy nagyon finom shake-et kapsz.", img: "images/tarot_11.png" },
+        { short: "Filmezés", long: "Megnézünk egy általad választott filmet, ha szeretnéd, a projektoron.", img: "images/tarot_12.png" },
+        { short: "Ajándék", long: "Valahol eldugtam egy pici ajándékot neked.", img: "images/tarot_13.png" },
+        { short: "Idegenvezetés", long: "Tartok neked egy idegenvezetést, a részleteket a helyszínen tudod meg. Felhasználási szándékodat egy nappal korábban jelezd, kérlek :)", img: "images/tarot_14.png" },
+        { short: "Feminista Spoti-tracklist", long: "Egy speciális feminista tracklistet kapsz a Spotify-on.", img: "images/tarot_15.png" },
+        { short: "Reggeli csókok", long: "Reggel csókokkal foglak ébresztgetni addig, amíg egészen fel nem ébredsz.", img: "images/tarot_16.png" },
+        { short: "Esti séta", long: "Egy csodás esti sétára van lehetőséged, öltözz fel jól, és a felkészülés érdekében egy nappal a felhasználás előtt szólj.", img: "images/tarot_17.png" },
+        { short: "Origami", long: "Hajtogatok neked valamit.", img: "images/tarot_18.png" },
+        { short: "Kirándulás", long: "Ma oda megyünk kirándulni, ahova mondod.", img: "images/tarot_19.png" },
+        { short: "Desszert", long: "Kapsz egy különleges desszertet. Kérlek, egy nappal jelezd előre felhasználási szándékodat.", img: "images/tarot_20.png" },
+        { short: "Gyurmaszobor", long: "Közösen készítünk gyurmából egy szobrot vagy bármit, amihez kedved van.", img: "images/tarot_21.png" },
+        { short: "Masszázs", long: "Egy 20 perces váll- és hátmasszázst kapsz.", img: "images/tarot_22.png" },
+        { short: "Last minute színház", long: "A Ma este Színház! oldalán választunk egy darabot aznap és el is megyünk.", img: "images/tarot_23.png" },
+        { short: "Gyertyafényes vacsi", long: "Gyertyafényes vacsora, amit én főzök neked. A felkészülés érdekében a felhasználás előtt egy nappal jelezd, hogy szeretnéd.", img: "images/tarot_24.png" }
     ];
 
     const messages = [
@@ -101,7 +174,6 @@
         "Lassan járj, tovább érsz <3"
     ];
 
-    // Korábbi állapotok betöltése a telefon memóriájából
     let openedCards = JSON.parse(localStorage.getItem('adventOpenedCards2026')) || [];
     let savedOrder = JSON.parse(localStorage.getItem('adventCardOrder2026'));
 
@@ -122,32 +194,57 @@
     shuffledContents.forEach(item => {
         const cardElement = document.createElement('div');
         cardElement.className = 'card';
-        
-        const cardDate = 20261200 + item.index; // 2026.12.01. - 2026.12.24.
-        let revealedShort = openedCards.includes(item.index);
 
-        // Ha korábban már ki lett nyitva, azonnal úgy jelenjen meg
-        if (revealedShort) {
-            cardElement.textContent = item.short;
-            cardElement.classList.add('revealed');
-        } else {
-            cardElement.textContent = item.index;
+        const innerElement = document.createElement('div');
+        innerElement.className = 'card-inner';
+
+        const frontElement = document.createElement('div');
+        frontElement.className = 'card-face card-front';
+
+        const imgElement = document.createElement('img');
+        imgElement.src = item.img;
+        imgElement.alt = `${item.index}. nap – ${item.short}`;
+        frontElement.appendChild(imgElement);
+
+        const backElement = document.createElement('div');
+        backElement.className = 'card-face card-back';
+
+        const dayLabel = document.createElement('div');
+        dayLabel.className = 'card-day';
+        dayLabel.textContent = `${item.index}. nap`;
+
+        const titleLabel = document.createElement('div');
+        titleLabel.className = 'card-title';
+        titleLabel.textContent = item.short;
+
+        const descLabel = document.createElement('div');
+        descLabel.className = 'card-desc';
+        descLabel.textContent = item.long;
+
+        backElement.appendChild(dayLabel);
+        backElement.appendChild(titleLabel);
+        backElement.appendChild(descLabel);
+
+        const cardDate = 20261200 + item.index;
+        let isFlipped = openedCards.includes(item.index);
+
+        if (isFlipped) {
+            cardElement.classList.add('flipped', 'no-anim');
         }
-        
+
+        innerElement.appendChild(frontElement);
+        innerElement.appendChild(backElement);
+        cardElement.appendChild(innerElement);
+
         cardElement.addEventListener('click', () => {
             if (cardDate <= currentDate) {
-                if (!revealedShort) {
-                    cardElement.textContent = item.short;
-                    cardElement.classList.add('revealed');
-                    revealedShort = true;
-                    
-                    // Mentés a memóriába
-                    if (!openedCards.includes(item.index)) {
-                        openedCards.push(item.index);
-                        localStorage.setItem('adventOpenedCards2026', JSON.stringify(openedCards));
-                    }
-                } else {
-                    alert(item.long);
+                cardElement.classList.remove('no-anim');
+                isFlipped = !isFlipped;
+                cardElement.classList.toggle('flipped', isFlipped);
+
+                if (isFlipped && !openedCards.includes(item.index)) {
+                    openedCards.push(item.index);
+                    localStorage.setItem('adventOpenedCards2026', JSON.stringify(openedCards));
                 }
             } else {
                 if (!firstAttemptMade) {
@@ -159,6 +256,7 @@
                 }
             }
         });
+
         calendarElement.appendChild(cardElement);
     });
 </script>
