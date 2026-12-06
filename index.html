@@ -85,6 +85,7 @@
             overflow: hidden;
         }
 
+        /* Előlap: alap tarot kártya + római szám az ovális közepén */
         .card-front {
             background-color: #161a2d;
             border: 4px double #d4af37;
@@ -119,36 +120,60 @@
             line-height: 1;
         }
 
+        /* Hátlap: tarot_alap.png-hez illeszkedő éjkék-arany keretes dizájn */
         .card-back {
-            background-color: #f1e6fa;
-            border: 4px double #852acf;
+            background: radial-gradient(circle at 50% 20%, #242d4c 0%, #151b2e 68%, #0f1322 100%);
+            border: 4px double #d4af37;
+            box-shadow: inset 0 0 0 1px rgba(232, 207, 122, 0.45);
             transform: rotateY(180deg);
-            padding: 10px 8px;
-            color: #2b1440;
+            padding: 12px 10px;
+            color: #f4ebd2;
+            font-family: Georgia, "Times New Roman", serif;
+            justify-content: center;
             gap: 6px;
         }
 
+        .card-back::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
         .card-day {
-            font-size: clamp(11px, 1vw, 14px);
+            position: relative;
+            z-index: 1;
+            font-size: clamp(10px, 0.95vw, 13px);
             font-weight: 700;
-            color: #852acf;
-            opacity: 0.9;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #e2be58;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+            width: 72%;
         }
 
         .card-title {
-            font-size: clamp(13px, 1.35vw, 20px);
-            font-weight: 800;
-            color: #2b1440;
-            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+            font-size: clamp(13px, 1.3vw, 19px);
+            font-weight: 700;
+            color: #fff4d6;
+            line-height: 1.22;
+            margin-top: 2px;
         }
 
         .card-desc {
-            font-size: clamp(10px, 0.95vw, 13px);
-            color: #3d2a52;
-            line-height: 1.32;
+            position: relative;
+            z-index: 1;
+            font-size: clamp(10px, 0.92vw, 13px);
+            color: #e6dac0;
+            line-height: 1.35;
             overflow-y: auto;
-            max-height: 66%;
-            padding-right: 2px;
+            max-height: 62%;
+            padding: 0 4px;
         }
 
         @media (max-width: 900px) {
@@ -177,8 +202,12 @@
             }
 
             .card-back {
-                padding: 7px 5px;
-                gap: 4px;
+                padding: 9px 7px;
+                gap: 5px;
+            }
+
+            .card-back::before {
+                inset: 4px;
             }
         }
     </style>
