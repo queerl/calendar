@@ -229,38 +229,41 @@
 
     const contents = [
         { short: "Kívánság", long: "10 percig minden kívánságodat teljesítem." },
-        { short: "Mosogatás", long: "Mindent elmosogatok nálad." },
-        { short: "Közös kádfürdő", long: "Romantikus közös kádbanfürdés, exkluzív körülmények között." },
-        { short: "Dip selection", long: "Ez a kupon egy ínyenc mártogatós étkezésre invitál. A felkészülés érdekében a felhasználás előtt egy nappal jelezd, hogy szeretnéd." },
-        { short: "Zenekari próba", long: "Összegyűjtjük a hangszereinket és közös próbát tartunk." },
-        { short: "Esti mese", long: "Felolvasom neked a kedvenc gyerekkori mesémet." },
-        { short: "Karaoke-est", long: "Csinálunk egy karaoke-estet otthon." },
+        { short: "Reggeli az ágyban", long: "Kiválaszthatod előző nap, hogy milyen reggelivel ébresszelek." },
+        { short: "Luxi kádfürdő", long: "Kádbanfürdés, exkluzív körülmények között." },
+        { short: "Levél a jövőbe", long: "Levelet írunk egymásnak, amit csak egy év múlva karácsonykor bonthatunk ki." },
+        { short: "Forró csoki", long: "Egy nagyon menő forró csokit kapsz." },
+        { short: "Szupi piknik", long: "Kiszakadás a tél valóságából - nyáridéző piknik. Kérlek felhasználás előtt pár órával szólj." },
+        { short: "IGEN", long: "Ez egy "igen" kártya, amit egyszer válthatsz be, bármi legyen, igent fogok mondani. Felhasználása a lelkiismereteden múlik." },
         { short: "10 puszi", long: "10 puszit válthatsz be - akárhova kérheted." },
-        { short: "Mini-novella", long: "Írunk közösen egy rövid novellát mondatonként felváltva és meglátjuk, hova vezet a sztori." },
-        { short: "Simogatás", long: "20 percig ott simogatlak, ahol mondod." },
+        { short: "Mozi-est", long: "Otthoni mozi élményben részesülsz nálam." },
+        { short: "Társasjáték", long: "Elmegyünk és veszünk egy új társasjátékot." },
         { short: "Shake", long: "Egy nagyon finom shake-et kapsz." },
-        { short: "Filmezés", long: "Megnézünk egy általad választott filmet, ha szeretnéd, a projektoron." },
+        { short: "Kóstoló játék", long: "Vakon kell minden más érzékszerveddel kitalálni, hogy mit kóstolsz. Felhasználás előtt kérlek pár órával szólj." },
         { short: "Ajándék", long: "Valahol eldugtam egy pici ajándékot neked." },
-        { short: "Idegenvezetés", long: "Tartok neked egy idegenvezetést, a részleteket a helyszínen tudod meg. Felhasználási szándékodat egy nappal korábban jelezd, kérlek :)" },
-        { short: "Feminista Spoti-tracklist", long: "Egy speciális feminista tracklistet kapsz a Spotify-on." },
-        { short: "Reggeli csókok", long: "Reggel csókokkal foglak ébresztgetni addig, amíg egészen fel nem ébredsz." },
+        { short: "Idegenvezetés", long: "Tartok neked egy idegenvezetést, a részleteket a helyszínen tudod meg. Felhasználási szándékodat egy nappal korábban jelezd, kérlek." },
+        { short: "Cooking roulette", long: "Egy főzős játék, amiben kreatívnak kell lennünk." },
+        { short: "Pizza", long: "Közös pizzakészítés anyám tésztareceptje alapján." },
         { short: "Esti séta", long: "Egy csodás esti sétára van lehetőséged, öltözz fel jól, és a felkészülés érdekében egy nappal a felhasználás előtt szólj." },
-        { short: "Origami", long: "Hajtogatok neked valamit." },
-        { short: "Kirándulás", long: "Ma oda megyünk kirándulni, ahova mondod." },
+        { short: "VR", long: "Elmegyünk VR-ozni valahová és megpróbállak legyőzni Fruit Ninjában." },
+        { short: "Csoki fondue", long: "Tartunk egy csokifondüzést :)" },
         { short: "Desszert", long: "Kapsz egy különleges desszertet. Kérlek, egy nappal jelezd előre felhasználási szándékodat." },
-        { short: "Gyurmaszobor", long: "Közösen készítünk gyurmából egy szobrot vagy bármit, amihez kedved van." },
+        { short: "Tárlatvezetés", long: "Egy különleges kiállítás tárlatvezetéssel." },
         { short: "Masszázs", long: "Egy 20 perces váll- és hátmasszázst kapsz." },
         { short: "Last minute színház", long: "A Ma este Színház! oldalán választunk egy darabot aznap és el is megyünk." },
-        { short: "Gyertyafényes vacsi", long: "Gyertyafényes vacsora, amit én főzök neked. A felkészülés érdekében a felhasználás előtt egy nappal jelezd, hogy szeretnéd." }
+        { short: "Új kajálda", long: "Kipróbálunk egy új helyet, ahol még egyikünk sem volt." }
     ];
 
     const messages = [
-        "Tudom, hogy kíváncsi vagy, de néha a legjobb dolgok akkor jönnek, amikor nem sietünk...",
-        "Aki kíváncsi, hamar megöregszik, mondjuk úgy is biztos szexi leszel.",
-        "Látom kíváncsi vagy, de mindent a maga idejében!",
+        "Isten malmai lassan őrölnek...",
+        "Aki kíváncsi, hamar megöregszik, mondjuk engem úgysem érsz utól...",
+        "Mindent a maga idejében...",
         "Ne türelmetlenkedj! :*",
-        "Türelem rózsát terem, bár biztos nem olyan szépet, mint amilyen te vagy.",
-        "Lassan járj, tovább érsz <3"
+        "Türelem rózsát terem...",
+        "Lassan járj, tovább érsz...",
+        "Sok víz lefolyik még addig a Dunán...",
+        "Nem egyszerre épült Buda sem...",
+        "Magból nő a cserfa is..."
     ];
 
     function safeReadStorage(key, fallback) {
